@@ -6,7 +6,7 @@ public class EntregaModel {
     @Expose(serialize = false)
     private int numeroEntrega;
     @Expose
-    private int numeroPedido;
+    private Integer numeroPedido;
     @Expose
     private String nomeEntregador;
     @Expose

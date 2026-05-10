@@ -34,7 +34,9 @@ public class CadastroEntregasService {
 
     public void setFieldsDelivery(String field, String value) {
         switch (field) {
-            case "numeroPedido" -> entregaModel.setNumeroPedido(Integer.parseInt(value));
+            case "numeroPedido" -> entregaModel.setNumeroPedido(
+                    (value != null && !value.isEmpty()) ? Integer.parseInt(value) : null
+            );
             case "nomeEntregador" -> entregaModel.setNomeEntregador(value);
             case "statusEntrega" -> entregaModel.setStatusEntrega(value);
             case "dataEntrega" -> entregaModel.setDataEntrega(value);
@@ -81,10 +83,10 @@ public class CadastroEntregasService {
             return new JSONObject(tokener);
         }
     }
-
     public void setContract(String contract) throws IOException {
         switch (contract) {
-            case "Cadastro bem-sucedido de entrega" -> jsonSchema = loadJsonFromFile(schemasPath + "cadastro-bem-sucedido-de-entrega.json");
+        case "Cadastro bem-sucedido de entrega" -> jsonSchema = loadJsonFromFile(schemasPath + "cadastro-bem-sucedido-de-entrega.json");
+        case "Cadastro com erro de entrega" -> jsonSchema = loadJsonFromFile(schemasPath + "cadastro-com-erro-de-entrega.json");
             default -> throw new IllegalStateException("Unexpected contract" + contract);
         }
     }

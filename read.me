@@ -1,0 +1,51 @@
+docker-compose up -d
+```
+
+### 2. Executar todos os testes
+
+```bash
+mvn test
+```
+
+### 3. Executar apenas os testes regressivos (tag @regressivo)
+
+```bash
+mvn test -Dcucumber.filter.tags="@regressivo"
+```
+
+### 4. Relatório dos testes
+
+Após a execução, o relatório HTML estará disponível em:
+
+```
+target/cucumber-reports.html
+```
+
+---
+
+## Execução em Pipeline CI/CD
+
+O projeto possui o arquivo `.github/workflows/ci.yml` configurado para execução automática dos testes.
+
+### GitHub Actions
+
+Os testes são executados automaticamente a cada push ou pull request na branch `main`.
+
+```yaml
+# Trecho do pipeline
+- name: Executar testes
+  run: mvn test
+```
+
+Para visualizar os resultados, acesse a aba **Actions** no repositório do GitHub.
+
+---
+
+## Schemas de Contrato
+
+Os contratos JSON Schema estão em `src/test/resources/schemas/`:
+
+| Arquivo | Descrição |
+|---|---|
+| `cadastro-bem-sucedido-de-entrega.json` | Contrato para resposta de sucesso (201) |
+| `cadastro-com-erro-de-entrega.json` | Contrato para resposta de erro (400) |
