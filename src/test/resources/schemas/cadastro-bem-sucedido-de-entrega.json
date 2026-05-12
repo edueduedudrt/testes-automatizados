@@ -1,64 +1,63 @@
 {
-  "definitions": {},
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://example.com/object1778257312.json",
-  "title": "Root",
+  "title": "Cadastro bem-sucedido de entrega",
   "type": "object",
+
   "required": [
     "numeroEntrega",
-    "numeroPedido",
     "nomeEntregador",
-    "statusEntrega",
+    "localEntrega",
+    "materiais",
     "dataEntrega"
   ],
+
   "properties": {
+
     "numeroEntrega": {
-      "$id": "#root/numeroEntrega",
-      "title": "Numeroentrega",
       "type": "integer",
-      "examples": [
-        1
-      ],
-      "default": 0
+      "example": 1
     },
-    "numeroPedido": {
-      "$id": "#root/numeroPedido",
-      "title": "Numeropedido",
-      "type": "integer",
-      "examples": [
-        2
-      ],
-      "default": 0
-    },
+
     "nomeEntregador": {
-      "$id": "#root/nomeEntregador",
-      "title": "Nomeentregador",
       "type": "string",
-      "default": "",
-      "examples": [
-        "Ana Silva"
-      ],
-      "pattern": "^.*$"
+      "example": "Ana Silva"
     },
-    "statusEntrega": {
-      "$id": "#root/statusEntrega",
-      "title": "Statusentrega",
+
+    "localEntrega": {
       "type": "string",
-      "default": "",
-      "examples": [
-        "EM_SEPARACAO"
-      ],
-      "pattern": "^.*$"
+      "example": "Campinas"
     },
+
+    "materiais": {
+      "type": "array",
+
+      "items": {
+
+        "type": "object",
+
+        "required": [
+          "nomeMaterial",
+          "quantidade"
+        ],
+
+        "properties": {
+
+          "nomeMaterial": {
+            "type": "string",
+            "example": "Plástico"
+          },
+
+          "quantidade": {
+            "type": "integer",
+            "example": 10
+          }
+        }
+      }
+    },
+
     "dataEntrega": {
-      "$id": "#root/dataEntrega",
-      "title": "Dataentrega",
       "type": "string",
-      "default": "",
-      "examples": [
-        "2024-08-22"
-      ],
-      "pattern": "^.*$"
+      "example": "2024-08-22"
     }
   }
 }

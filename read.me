@@ -1,51 +1,63 @@
-docker-compose up -d
-```
+# Projeto de Testes Automatizados
 
-### 2. Executar todos os testes
+## Tecnologias utilizadas
+
+- Java 21
+- Maven
+- Spring Boot
+- Cucumber
+- RestAssured
+- JSON Schema Validator
+
+---
+
+# Como executar o projeto
+
+## 1. Clonar o repositório
 
 ```bash
-mvn test
-```
-
-### 3. Executar apenas os testes regressivos (tag @regressivo)
-
-```bash
-mvn test -Dcucumber.filter.tags="@regressivo"
-```
-
-### 4. Relatório dos testes
-
-Após a execução, o relatório HTML estará disponível em:
-
-```
-target/cucumber-reports.html
+git clone https://github.com/edueduedudrt/testes-automatizados.git
 ```
 
 ---
 
-## Execução em Pipeline CI/CD
+## 2. Abrir o projeto na IDE
 
-O projeto possui o arquivo `.github/workflows/ci.yml` configurado para execução automática dos testes.
-
-### GitHub Actions
-
-Os testes são executados automaticamente a cada push ou pull request na branch `main`.
-
-```yaml
-# Trecho do pipeline
-- name: Executar testes
-  run: mvn test
-```
-
-Para visualizar os resultados, acesse a aba **Actions** no repositório do GitHub.
+Abrir o projeto utilizando IntelliJ IDEA ou Eclipse.
 
 ---
 
-## Schemas de Contrato
+## 3. Executar a aplicação Spring Boot
 
-Os contratos JSON Schema estão em `src/test/resources/schemas/`:
+Antes de executar os testes, é necessário iniciar a API.
 
-| Arquivo | Descrição |
-|---|---|
-| `cadastro-bem-sucedido-de-entrega.json` | Contrato para resposta de sucesso (201) |
-| `cadastro-com-erro-de-entrega.json` | Contrato para resposta de erro (400) |
+Executar a classe principal da aplicação:
+
+```text
+Application.java
+```
+
+A aplicação deverá iniciar na porta:
+
+```text
+http://localhost:8080
+```
+
+---
+
+## 4. Executar os testes automatizados
+
+No terminal do projeto executar:
+
+```bash
+mvn clean test
+```
+
+---
+
+# Resultado esperado
+
+```text
+BUILD SUCCESS
+Tests run: 6, Failures: 0, Errors: 0
+```

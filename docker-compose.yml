@@ -4,6 +4,7 @@ services:
 
   db:
     image: mysql:8.0
+    container_name: mysql
     restart: always
     environment:
       MYSQL_ROOT_PASSWORD: root_pass
@@ -13,6 +14,7 @@ services:
 
   api:
     build: .
+    container_name: api
     ports:
       - "8080:8080"
     environment:
